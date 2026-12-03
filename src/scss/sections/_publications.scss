@@ -1,0 +1,93 @@
+//
+// Publications section styling
+//
+
+.pub-list {
+    max-width: 56rem;
+    margin: 0 auto;
+    border-top: 1px solid fade-out($black, 0.9);
+}
+
+.pub-item {
+    display: flex;
+    gap: 1.75rem;
+    padding: 2rem 0.25rem;
+    border-bottom: 1px solid fade-out($black, 0.9);
+
+    .pub-year {
+        flex: 0 0 4.5rem;
+        padding-top: 0.2rem;
+        font-family: $headings-font-family;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: $primary;
+    }
+
+    .pub-title {
+        margin: 0 0 0.5rem;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        letter-spacing: 0;
+    }
+
+    .pub-authors,
+    .pub-journal {
+        margin-bottom: 0.35rem;
+        font-size: 0.95rem;
+        color: $gray-700;
+    }
+
+    // "First author" marker shown on papers where Yan leads
+    .pub-badge {
+        display: inline-block;
+        margin-right: 0.8rem;
+        margin-bottom: 0.25rem;
+        padding: 0.14rem 0.5rem;
+        border-radius: 0.2rem;
+        background: fade-out($primary, 0.88);
+        color: $primary;
+        font-family: $headings-font-family;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        vertical-align: middle;
+    }
+
+    .pub-link {
+        display: inline-flex;
+        align-items: center;
+        font-family: $headings-font-family;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        color: $primary;
+        text-decoration: none;
+
+        i {
+            font-size: 0.7rem;
+        }
+
+        &:hover {
+            color: darken($primary, 10%);
+            text-decoration: underline;
+        }
+    }
+}
+
+.pub-foot {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+}
+
+@include media-breakpoint-down(sm) {
+    .pub-item {
+        flex-direction: column;
+        gap: 0.35rem;
+
+        .pub-year {
+            padding-top: 0;
+        }
+    }
+}

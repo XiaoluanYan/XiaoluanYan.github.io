@@ -1,0 +1,422 @@
+include includes/mixins
+
+doctype html
+html(lang='en')
+
+    head
+
+        meta(charset='utf-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
+        meta(name='description', content='Xiaoluan Yan (严啸峦) — postdoctoral researcher in physical oceanography at the Institute of Oceanology, Chinese Academy of Sciences. Tropical zonal jets, intermediate currents and deep-sea observations.')
+        meta(name='author', content='Xiaoluan Yan')
+        meta(property='og:title', content='Xiaoluan Yan · 严啸峦 | Physical Oceanography')
+        meta(property='og:description', content='Tropical zonal jets, intermediate currents and deep-sea observations.')
+        meta(property='og:type', content='website')
+
+        title Xiaoluan Yan · 严啸峦 | Physical Oceanography
+
+        // Language is resolved before first paint so the page never flashes
+        // the wrong language. localStorage wins, then the browser locale.
+        script.
+            (function () {
+                var stored = null;
+                try { stored = localStorage.getItem('xy-lang'); } catch (e) {}
+                // English is the default; the visitor's own choice wins afterwards
+                var lang = stored || 'en';
+                var root = document.documentElement;
+                if (lang === 'zh') { root.classList.add('lang-zh'); root.setAttribute('lang', 'zh-CN'); }
+                else { root.setAttribute('lang', 'en'); }
+            })();
+
+        // Structured data for search engines and scholarly indexes
+        script(type='application/ld+json').
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Xiaoluan Yan",
+                "alternateName": "严啸峦",
+                "jobTitle": "Postdoctoral Researcher",
+                "affiliation": {
+                    "@type": "Organization",
+                    "name": "Institute of Oceanology, Chinese Academy of Sciences"
+                },
+                "email": "mailto:yanxl@qdio.ac.cn",
+                "sameAs": [
+                    "https://orcid.org/0009-0009-7668-7885",
+                    "https://www.researchgate.net/profile/Xiaoluan-Yan-2"
+                ],
+                "knowsAbout": [
+                    "Physical oceanography",
+                    "Tropical zonal jets",
+                    "Intermediate currents",
+                    "Deep-sea moorings",
+                    "Argo floats"
+                ]
+            }
+
+        // Favicon
+        link(rel='icon', type='image/x-icon', href='assets/favicon.ico')
+
+        // Font Awesome icons (free version)
+        script(src='https://use.fontawesome.com/releases/v6.3.0/js/all.js', crossorigin='anonymous')
+
+        // Google fonts
+        link(href='https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap', rel='stylesheet', type='text/css')
+
+        // Core theme CSS (includes Bootstrap)
+        link(href='css/styles.css', rel='stylesheet')
+
+    body#page-top
+
+        // Navigation
+        nav#mainNav.navbar.navbar-expand-lg.navbar-dark.fixed-top
+            .container
+                a.navbar-brand(href='#page-top')
+                    span.brand-mark XY
+                    span.brand-name
+                        +t('Xiaoluan Yan', '严啸峦')
+                // Language switch and toggler come before the collapsible menu,
+                // so an open menu drops below them instead of pushing them down
+                .lang-switch
+                    button#langToggle.lang-toggle(type='button', aria-label='Switch language')
+                        span.lang-en 中文
+                        span.lang-zh EN
+                button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navbarResponsive', aria-controls='navbarResponsive', aria-expanded='false', aria-label='Toggle navigation')
+                    | Menu
+                    i.fas.fa-bars.ms-1
+                #navbarResponsive.collapse.navbar-collapse
+                    ul.navbar-nav.text-uppercase.ms-auto.py-4.py-lg-0
+                        li.nav-item
+                            a.nav-link(href='#about')
+                                +t('About', '关于')
+                        li.nav-item
+                            a.nav-link(href='#research')
+                                +t('Research', '研究')
+                        li.nav-item
+                            a.nav-link(href='#publications')
+                                +t('Papers', '论文')
+                        li.nav-item
+                            a.nav-link(href='#education')
+                                +t('Education', '教育')
+                        li.nav-item
+                            a.nav-link(href='#fieldwork')
+                                +t('Fieldwork', '观测')
+                        li.nav-item
+                            a.nav-link(href='#contact')
+                                +t('Contact', '联系')
+
+        // Masthead
+        header.masthead
+            .container
+                .masthead-subheading
+                    +t('Physical Oceanography · Ocean Dynamics', '物理海洋学 · 海洋动力学')
+                h1.masthead-heading
+                    +t('Home Page of Xiaoluan Yan', '严啸峦个人网站')
+                p.masthead-lead.mx-auto
+                    +t('Anyway the ocean flows', 'Anyway the ocean flows')
+                .masthead-actions
+                    a.btn.btn-primary.btn-xl.text-uppercase(href='#research')
+                        +t('Research', '研究方向')
+                    a.btn.btn-outline-light.btn-xl.text-uppercase(href='#publications')
+                        +t('Publications', '论文著作')
+                a.masthead-scroll(href='#research', aria-label='Scroll down')
+                    i.fas.fa-chevron-down
+
+        // About
+        section#about.page-section.bg-light
+            .container
+                .row.align-items-center.g-5
+                    .col-lg-5
+                        figure.about-photo
+                            img.img-fluid(src='assets/img/portrait.jpg', alt='Xiaoluan Yan standing on the deck of a research vessel during an undergraduate cruise')
+                            figcaption
+                                +t('Undergraduate cruise on RV Heincke, 2018', '本科实习航次 RV Heincke, 2018年')
+                    .col-lg-7
+                        h2.section-heading.text-uppercase
+                            +t('About', '关于我')
+                        p
+                            +t('I am a postdoctoral researcher in the  Laboratory of Ocean Circulation and Waves at the Institute of Oceanology, Chinese Academy of Sciences. My main research interests include zonal jets dynamics, subsurface/intermediate currents, meso-/submeso-scale air sea interaction, and ocean dynamics in general. I have participated multiple scientific cruises and was in charge of various observation tasks, such as CTD, ADCP (lowered and shipboard), subsurface moorings. ', '我是中国科学院海洋研究所海洋环流与波动实验室的博士后。我的主要研究兴趣为纬向急流，次表层/中层流，中尺度/亚中尺度海气相互作用以及海洋动力学的其他课题。我参加过多次海上调查并负责了多种观测任务，例如CTD, ADCP（下放式和船载），次表层潜标。')
+                        dl.about-facts
+                            div.about-fact
+                                dt
+                                    +t('Position', '职位')
+                                dd
+                                    +t('Postdoctoral researcher', '博士后')
+                            div.about-fact
+                                dt
+                                    +t('Department', '部门')
+                                dd
+                                    +t('Laboratory of Ocean Circulation and Waves', '海洋环流与波动实验室')
+                            div.about-fact
+                                dt
+                                    +t('Based in', '所在地')
+                                dd
+                                    +t('Qingdao, China', '中国 青岛')
+                            div.about-fact
+                                dt
+                                    +t('Email', '邮箱')
+                                dd
+                                    a(href='mailto:yanxl@qdio.ac.cn') yanxl@qdio.ac.cn
+                        button.btn.btn-outline-primary.btn-bs(type='button', data-bs-toggle='modal', data-bs-target='#bsModal')
+                            i.fab.fa-bilibili.me-2
+                            +t('B.S. · Beside Science', 'B.S. · 科研之外')
+
+        // Research areas
+        section#research.page-section
+            .container
+                .text-center
+                    h2.section-heading.text-uppercase
+                        +t('Research', '研究方向')
+                .row.text-center.g-4
+                    .col-md-6.col-lg-3
+                        +iconStack('fa-water')
+                        h4.my-3
+                            +t('Tropical Zonal Jets', '热带纬向急流')
+                        p.text-muted
+                            +t('Structure and variability of zonal jets from the equator to the subtropics, and how they are generated and maintained.', '关注赤道至副热带海域纬向急流的结构与变异，以及它们的产生与维持机制。')
+                    .col-md-6.col-lg-3
+                        +iconStack('fa-wind')
+                        h4.my-3
+                            +t('Air–Sea Interaction', '海气相互作用')
+                        p.text-muted
+                            +t('Revisiting the classical view of sea surface temperature–wind stress coupling in zonal jet regions with multi-source observations.', '以多源观测重新审视纬向急流区海表温度与风应力耦合的传统认识。')
+                    .col-md-6.col-lg-3
+                        +iconStack('fa-satellite-dish')
+                        h4.my-3
+                            +t('Observation and Data', '海洋观测与数据')
+                        p.text-muted
+                            +t('Mooring arrays, shared cruises, Argo floats — plus the data quality control that makes them usable.', '深海潜标阵列、共享航次， Argo 浮标与数据质量控制。')
+                    .col-md-6.col-lg-3
+                        +iconStack('fa-hurricane')
+                        h4.my-3
+                            +t('Ekman Balance', '埃克曼平衡')
+                        p.text-muted
+                            +t('Expanding the classic Ekman balance to a time-varying theory in an in-homogeneous ocean with a realistic eddy viscosity.', '将经典埃克曼平衡扩展至拥有现实湍粘性系数的非均一海洋中的时变理论。')
+                .row.mt-5
+                    .col-lg-10.mx-auto
+                        ul.keyword-list
+                            li
+                                +t('Physical Oceanography', '物理海洋学')
+                            li
+                                +t('Ocean Currents & Circulation', '海流与环流')
+                            li
+                                +t('Mooring Observations', '潜标观测')
+                            li
+                                +t('Argo Floats', 'Argo 浮标')
+                            li
+                                +t('Reanalysis & Heat Budget', '再分析与热收支')
+
+        // Publications
+        section#publications.page-section.bg-light
+            .container
+                .text-center
+                    h2.section-heading.text-uppercase
+                        +t('Publications', '论文著作')
+                .pub-list
+                    article.pub-item
+                        .pub-year 2026
+                        .pub-body
+                            h4.pub-title
+                                +t('Wind-driven zonal jets in the tropical Pacific and Atlantic derived from satellite observation', '基于卫星观测的热带太平洋与大西洋风生纬向急流')
+                            p.pub-authors <strong>Yan, X.</strong>, Zhang, L., &amp; Hui, Y.
+                            p.pub-journal
+                                em Geophysical Research Letters
+                                | , 53(23), e2025GL121464.
+                            span.pub-badge
+                                +t('First author', '第一作者')
+                            a.pub-link(href='https://doi.org/10.1029/2025GL121464', target='_blank', rel='noopener')
+                                | doi:10.1029/2025GL121464
+                                i.fas.fa-arrow-up-right-from-square.ms-2
+                    article.pub-item
+                        .pub-year 2026
+                        .pub-body
+                            h4.pub-title
+                                +t('Role of intraseasonal and interannual processes in ocean heat content anomalies east of Mindanao', '季节内与年际过程在棉兰老岛以东海洋热含量异常中的作用')
+                            p.pub-authors Li, Z., Zhang, L., Li, M., Song, W., <strong>Yan, X.</strong>, &amp; Qu, T.
+                            p.pub-journal
+                                em Deep Sea Research Part II: Topical Studies in Oceanography
+                                | , 229, 105686.
+                            a.pub-link(href='https://doi.org/10.1016/j.dsr2.2026.105686', target='_blank', rel='noopener')
+                                | doi:10.1016/j.dsr2.2026.105686
+                                i.fas.fa-arrow-up-right-from-square.ms-2
+                    article.pub-item
+                        .pub-year 2025
+                        .pub-body
+                            h4.pub-title
+                                +t('An intermediate current in tropical North Pacific observed by moored current meters', '基于潜标观测的热带北太平洋中层流')
+                            p.pub-authors Yan, X., Zhang, L., Hui, Y., &amp; Wang, F.
+                            p.pub-journal
+                                em Journal of Geophysical Research: Oceans
+                                | , 130, e2024JC021960.
+                            span.pub-badge
+                                +t('First author', '第一作者')
+                            a.pub-link(href='https://doi.org/10.1029/2024JC021960', target='_blank', rel='noopener')
+                                | doi:10.1029/2024JC021960
+                                i.fas.fa-arrow-up-right-from-square.ms-2
+                    article.pub-item
+                        .pub-year 2025
+                        .pub-body
+                            h4.pub-title
+                                +t('Salinity data correction for the domestic deep-sea HM4000 profiling float', '国产深海 HM4000 型剖面浮标盐度数据校正')
+                            p.pub-authors 张璇, 刘增宏, 陈朝晖, 任翀, 熊海霞, 高志远, <strong>严啸峦</strong>, 张林林
+                            p.pub-journal
+                                em 海洋学研究
+                                | , 43(1), 14–21.
+                            a.pub-link(href='https://doi.org/10.3969/j.issn.1001-909X.2025.01.002', target='_blank', rel='noopener')
+                                | doi:10.3969/j.issn.1001-909X.2025.01.002
+                                i.fas.fa-arrow-up-right-from-square.ms-2
+                p.pub-foot.text-center.text-muted
+                    +t('Complete record on ', '完整列表见 ')
+                    a(href='https://orcid.org/0009-0009-7668-7885', target='_blank', rel='noopener') ORCID
+                    |  · 
+                    a(href='https://www.researchgate.net/profile/Xiaoluan-Yan-2', target='_blank', rel='noopener') ResearchGate
+
+        // About / timeline
+        section#education.page-section
+            .container
+                .text-center
+                    h2.section-heading.text-uppercase
+                        +t('Education', '教育背景')
+                ul.timeline
+                    li
+                        .timeline-image
+                            h4
+                                | 2016
+                                br
+                                | 2019
+                        .timeline-panel
+                            .timeline-heading
+                                h4
+                                    +t('B.Sc. in Physics', '理学学士 · 物理学')
+                                h4.subheading
+                                    +t('Constructor University (formerly Jacobs University), Germany', '德国 康斯特大学（原雅各布大学）')
+                            .timeline-body
+                                p.text-muted
+                                    +t('Thesis: Pathways of Barents Sea Dense Water   Supervisor: Prof. Rudiger Gerdes', 'Thesis: Pathways of Barents Sea Dense Water   Supervisor: Prof. Rudiger Gerdes')
+                    li.timeline-inverted
+                        .timeline-image
+                            h4
+                                | 2019
+                                br
+                                | 2020
+                        .timeline-panel
+                            .timeline-heading
+                                h4
+                                    +t('M.Res. in Ocean Science', '理学硕士 · 海洋科学')
+                                h4.subheading
+                                    +t('University of Southampton, UK', '英国 南安普顿大学')
+                            .timeline-body
+                                p.text-muted
+                                    +t('Thesis: Tidal Heat Transport in the Antarctica   Supervisor: Prof. Alberto Naveira Garabato', 'Thesis: Tidal Heat Transport in the Antarctica   Supervisor: Prof. Alberto Naveira Garabato')
+                    li
+                        .timeline-image
+                            h4
+                                | 2021
+                                br
+                                | 2025
+                        .timeline-panel
+                            .timeline-heading
+                                h4
+                                    +t('Ph.D. in Physical Oceanography', '理学博士 · 物理海洋学')
+                                h4.subheading
+                                    +t('Institute of Oceanology, CAS', '中国科学院海洋研究所')
+                            .timeline-body
+                                p.text-muted
+                                    +t('Thesis: North Pacific Zonal Jets: Basic Characteristics and Generation Mechanisms', 'Thesis: North Pacific Zonal Jets: Basic Characteristics and Generation Mechanisms')
+
+        // Fieldwork & service
+        section#fieldwork.page-section.bg-light
+            .container
+                .text-center
+                    h2.section-heading.text-uppercase
+                        +t('Fieldwork', '海上观测')
+                .row
+                    .col-lg-4
+                        .team-member
+                            .member-icon
+                                i.fas.fa-anchor
+                            h4
+                                +t('Deep-Sea Moorings', '深海潜标')
+                            p.text-muted
+                                +t('Assembly, deployment, recovery and maintenance of deep mooring systems.', '深海潜标系统的组装、布放、回收与维护。')
+                    .col-lg-4
+                        .team-member
+                            .member-icon
+                                i.fas.fa-ship
+                            h4
+                                +t('Shared Cruises', '共享航次')
+                            p.text-muted
+                                +t('Three NSFC shared cruises, including CTD and ADCP operations and on-board data processing.', '参与国家自然科学基金共享航次 3 次，承担 CTD、ADCP 等观测与现场数据处理。')
+                    .col-lg-4
+                        .team-member
+                            .member-icon
+                                i.fas.fa-satellite
+                            h4
+                                +t('Domestic Argo Floats', '国产 Argo 浮标')
+                            p.text-muted
+                                +t('First batch deployment of the domestic Deep Argo', '参与国产深海Argo浮标的首次批量布放。')
+
+        // Contact
+        section#contact.page-section
+            .container
+                .text-center
+                    h2.section-heading.text-uppercase
+                        +t('Get in touch', '联系我')
+                    h3.section-subheading.text-light
+                        +t('Happy to talk about a possible collaboration.', '欢迎讨论任何可能的合作。')
+                .row.g-4.justify-content-center
+                    .col-md-6.col-lg-3
+                        a.contact-card(href='mailto:yanxl@qdio.ac.cn')
+                            i.fas.fa-envelope
+                            span.contact-label
+                                +t('Email', '电子邮箱')
+                            span.contact-value yanxl@qdio.ac.cn
+                    .col-md-6.col-lg-3
+                        a.contact-card(href='https://www.researchgate.net/profile/Xiaoluan-Yan-2', target='_blank', rel='noopener')
+                            i.fab.fa-researchgate
+                            span.contact-label ResearchGate
+                            span.contact-value
+                                +t('Profile & full text', '主页与全文')
+                    .col-md-6.col-lg-3
+                        a.contact-card(href='https://orcid.org/0009-0009-7668-7885', target='_blank', rel='noopener')
+                            i.fab.fa-orcid
+                            span.contact-label ORCID
+                            span.contact-value 0009-0009-7668-7885
+                    .col-md-6.col-lg-3
+                        .contact-card.contact-card-static
+                            i.fas.fa-location-dot
+                            span.contact-label
+                                +t('Address', '联系地址')
+                            span.contact-value
+                                +t('88 Haijun Road, Huangdao, Qingdao, China', '山东省青岛市黄岛区海军路 88 号')
+                .text-center.mt-5
+                    a.btn.btn-primary.btn-xl.text-uppercase(href='mailto:yanxl@qdio.ac.cn')
+                        +t('Send an email', '发送邮件')
+
+        // Footer
+        footer.footer.py-4
+            .container
+                .row.align-items-center
+                    .col-lg-4.text-lg-start
+                        | &copy; 2026
+                        +t(' Xiaoluan Yan', ' 严啸峦')
+                    .col-lg-4.my-3.my-lg-0
+                        a.btn.btn-dark.btn-social.mx-2(href='mailto:yanxl@qdio.ac.cn', aria-label='Email')
+                            i.fas.fa-envelope
+                        a.btn.btn-dark.btn-social.mx-2(href='https://www.researchgate.net/profile/Xiaoluan-Yan-2', target='_blank', rel='noopener', aria-label='ResearchGate')
+                            i.fab.fa-researchgate
+                        a.btn.btn-dark.btn-social.mx-2(href='https://orcid.org/0009-0009-7668-7885', target='_blank', rel='noopener', aria-label='ORCID')
+                            i.fab.fa-orcid
+                    .col-lg-4.text-lg-end
+                        span.footer-note
+                            +t('Institute of Oceanology, CAS', '中国科学院海洋研究所')
+
+        // B.S. modal
+        include includes/bs-modal
+
+        // Bootstrap core JS — served locally so the menu and project modals keep
+        // working even where the CDN is unreachable
+        script(src='assets/js/bootstrap.bundle.min.js')
+
+        // Core theme JS
+        script(src='js/scripts.js')

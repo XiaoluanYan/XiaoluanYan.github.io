@@ -1,0 +1,159 @@
+//
+// Navbar
+//
+
+#mainNav {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    background-color: $navy;
+
+    .navbar-toggler {
+
+        padding: 0.75rem;
+        font-size: 0.75rem;
+        font-family: $headings-font-family;
+        text-transform: uppercase;
+        font-weight: $font-weight-bold;
+    }
+
+    .navbar-brand {
+        display: inline-flex;
+        align-items: center;
+        color: $white;
+        font-family: $headings-font-family;
+        font-weight: $headings-font-weight;
+        letter-spacing: $headings-letter-spacing;
+        text-transform: uppercase;
+        font-size: 1rem;
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            margin-right: 0.65rem;
+            border: 1px solid fade-out($sky, 0.45);
+            border-radius: 50%;
+            color: $sky;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            flex: 0 0 auto;
+        }
+
+        .brand-name {
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+    }
+
+    .navbar-nav {
+        .nav-item {
+            .nav-link {
+                font-family: $headings-font-family;
+                font-size: 0.82rem;
+                color: fade-out($white, 0.15);
+                letter-spacing: $headings-letter-spacing;
+
+                &.active,
+                &:hover {
+                    color: $sky;
+                }
+            }
+        }
+    }
+
+    // Language switch — sits outside the collapsible menu so it stays
+    // pinned to the top-right corner at every breakpoint.
+    .lang-switch {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        margin-right: 0.5rem;
+
+        .lang-toggle {
+            padding: 0.35rem 0.9rem;
+            border: 1px solid fade-out($white, 0.55);
+            border-radius: 999px;
+            background: transparent;
+            color: $white;
+            font-family: $headings-font-family;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            line-height: 1;
+            transition: border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+
+            &:hover,
+            &:focus-visible {
+                border-color: $sky;
+                color: $sky;
+                outline: none;
+            }
+        }
+    }
+
+    .navbar-toggler {
+        margin-left: 0;
+    }
+}
+
+// Responsive styling for screen width equal to or greater than the extra large
+// breakpoint — seven nav items plus the language pill need the room, so the menu
+// only expands from xl upwards.
+@include media-breakpoint-up(lg) {
+    #mainNav {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+        border: none;
+        background-color: transparent;
+        transition: padding-top 0.3s ease-in-out,
+            padding-bottom 0.3s ease-in-out;
+
+        .navbar-brand {
+            font-size: 1.05em;
+            transition: font-size 0.3s ease-in-out;
+
+            .brand-mark {
+                transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
+            }
+        }
+
+        // Styling for when the navbar shrinks on larger screens
+        &.navbar-shrink {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            background-color: $navy;
+
+            .navbar-brand {
+                font-size: 0.95em;
+
+                .brand-mark {
+                    width: 1.85rem;
+                    height: 1.85rem;
+                }
+            }
+        }
+
+        .navbar-nav .nav-item {
+            margin-right: 0.85rem;
+
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+
+        // On wide screens the menu expands inline, so push it ahead of the pill
+        // with flex order (the markup keeps the pill first for mobile).
+        #navbarResponsive {
+            order: 2;
+        }
+
+        .lang-switch {
+            order: 3;
+            margin-right: 0;
+            margin-left: 1rem;
+        }
+    }
+}

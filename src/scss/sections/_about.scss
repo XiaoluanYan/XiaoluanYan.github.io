@@ -1,0 +1,232 @@
+//
+// About section styling
+//
+
+section#about {
+    .about-photo {
+        margin: 0;
+
+        img {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 22px 48px -26px fade-out($navy, 0.15);
+        }
+
+        figcaption {
+            margin-top: 0.85rem;
+            font-family: $headings-font-family;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            color: $gray-600;
+        }
+    }
+
+    .section-heading {
+        margin-bottom: 1.5rem;
+    }
+
+    .about-lead {
+        font-size: 1.15rem;
+        line-height: 1.75;
+        color: $gray-800;
+        margin-bottom: 1.25rem;
+    }
+
+    p {
+        margin-bottom: 1.1rem;
+    }
+
+    // Four short facts, two per row on wide screens
+    .about-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1.5rem;
+        margin: 1.75rem 0 0;
+        padding-top: 1.5rem;
+        border-top: 1px solid fade-out($black, 0.9);
+
+        .about-fact {
+            dt {
+                margin-bottom: 0.2rem;
+                font-family: $headings-font-family;
+                font-size: 0.68rem;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: $gray-600;
+            }
+
+            dd {
+                margin: 0;
+                font-size: 0.95rem;
+
+                a {
+                    color: $primary;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    section#about .about-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// B.S. — Beside Science entry point and its modal
+// ---------------------------------------------------------------------------
+
+.btn-bs {
+    margin-top: 1.75rem;
+    padding: 0.6rem 1.4rem;
+    font-family: $headings-font-family;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 999px;
+
+    i {
+        font-size: 0.95rem;
+    }
+}
+
+.bs-modal {
+    padding: 2rem 2rem 1.5rem;
+    border: 0;
+    border-radius: 0.6rem;
+
+    .modal-header {
+        padding: 0 0 1rem;
+        border-bottom: 1px solid fade-out($black, 0.9);
+
+        .modal-title {
+            font-size: 1.45rem;
+            letter-spacing: 0.01em;
+        }
+    }
+
+    .modal-body {
+        padding: 1.5rem 0 0.5rem;
+    }
+
+    .modal-footer {
+        padding: 1.5rem 0 0;
+        border-top: 0;
+    }
+
+    .bs-lede {
+        margin-bottom: 1.5rem;
+        color: $gray-700;
+    }
+
+    // Bilibili channel card
+    .bs-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid fade-out($primary, 0.8);
+        border-radius: 0.45rem;
+        background: fade-out($primary, 0.96);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out,
+            transform 0.2s ease-in-out;
+
+        &:hover {
+            border-color: fade-out($primary, 0.45);
+            background: fade-out($primary, 0.92);
+            color: inherit;
+            transform: translateY(-1px);
+        }
+
+        .bs-link-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background: $primary;
+            color: $white;
+            font-size: 1.15rem;
+        }
+
+        .bs-link-body {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .bs-link-label {
+            font-family: $headings-font-family;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: $gray-600;
+        }
+
+        .bs-link-value {
+            font-size: 0.95rem;
+            // 允许在斜杠后换行，但不要在 URL 中间硬切
+            overflow-wrap: anywhere;
+        }
+
+        .bs-link-arrow {
+            margin-left: auto;
+            color: $gray-600;
+            font-size: 0.75rem;
+        }
+    }
+
+    @include media-breakpoint-down(sm) {
+        padding: 1.5rem 1.25rem 1.25rem;
+
+        .bs-link {
+            gap: 0.85rem;
+            padding: 0.9rem 1rem;
+
+            .bs-link-icon {
+                width: 2.35rem;
+                height: 2.35rem;
+                font-size: 1rem;
+            }
+
+            .bs-link-value {
+                font-size: 0.82rem;
+            }
+        }
+    }
+
+    // Placeholder block for whatever comes next
+    .bs-more {
+        margin-top: 1.75rem;
+        padding-top: 1.25rem;
+        border-top: 1px dashed fade-out($black, 0.85);
+
+        h3 {
+            margin-bottom: 0.35rem;
+            font-family: $headings-font-family;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: $gray-600;
+        }
+
+        p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+    }
+}

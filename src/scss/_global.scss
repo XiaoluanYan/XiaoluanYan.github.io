@@ -1,0 +1,119 @@
+//
+// Global theme styling
+//
+
+// Scroll padding for all scroll targets on page used with
+// native CSS smooth scrolling
+//
+// https://caniuse.com/?search=scroll-padding
+
+html {
+    scroll-padding-top: 4.5rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+    // Disabled for now due to incompatibility with ScrollSpy in Bootstrap 5.2.x
+    // overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+// ---------------------------------------------------------------
+// Bilingual text
+//
+// Chinese copy is hidden by default so the page still reads well
+// without JavaScript. The inline script in the document head adds
+// `lang-zh` to <html> before first paint when Chinese is active.
+//
+// The rules below are scoped to <span> on purpose: the class also
+// lives on <html>, and an unscoped `.lang-zh { display: none }`
+// would hide the entire document.
+// ---------------------------------------------------------------
+
+span.lang-zh {
+    display: none;
+}
+
+html.lang-zh {
+    span.lang-zh {
+        display: inline;
+    }
+
+    span.lang-en {
+        display: none;
+    }
+}
+
+// Adjust the line height of paragraphs
+
+p {
+    line-height: $line-height-lg;
+}
+
+// Chinese sets slightly tighter at the same size, so give it a little air
+
+html.lang-zh body {
+    letter-spacing: 0.01em;
+}
+
+// Spacing and heading styling for page sections
+
+.page-section {
+    padding: 6rem 0;
+
+    h2.section-heading {
+        font-size: 2.5rem;
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+
+    h3.section-subheading {
+        font-size: 1rem;
+        font-weight: 400;
+        font-style: italic;
+        font-family: $subheadings-font-family;
+        margin-bottom: 4rem;
+    }
+
+    // Sections without a subheading need their own breathing room
+    .text-center > h2.section-heading:last-child {
+        margin-bottom: 3.5rem;
+    }
+}
+
+// Increase the padding on sections when screen size is greater
+// than the medium breakpoint (set by Bootstrap)
+
+@include media-breakpoint-up(md) {
+    section {
+        padding: 9rem 0;
+    }
+}
+
+// Keyword / expertise tags used under the research section
+
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.6rem;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 0.35rem 0.9rem;
+        border: 1px solid fade-out($primary, 0.78);
+        border-radius: 999px;
+        background: fade-out($primary, 0.95);
+        color: darken($primary, 5%);
+        font-family: $headings-font-family;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+}

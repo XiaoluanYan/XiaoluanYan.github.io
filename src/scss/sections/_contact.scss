@@ -1,0 +1,76 @@
+//
+// Contact section styling
+//
+
+section#contact {
+    background-color: $navy;
+    background-image: radial-gradient(
+            circle at 20% 0%,
+            fade-out($sky, 0.88),
+            transparent 55%
+        ),
+        radial-gradient(circle at 90% 100%, fade-out($primary, 0.75), transparent 50%);
+
+    .section-heading {
+        color: $white;
+    }
+
+    .section-subheading {
+        color: fade-out($white, 0.35);
+    }
+}
+
+// Contact cards replace the SB Forms contact form, which needs a
+// paid API token from startbootstrap.com to actually send mail.
+
+.contact-card {
+    display: block;
+    height: 100%;
+    padding: 2rem 1.5rem;
+    border: 1px solid fade-out($white, 0.85);
+    border-radius: 0.4rem;
+    background: fade-out($white, 0.97);
+    color: $white;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out,
+        transform 0.2s ease-in-out;
+
+    i {
+        display: block;
+        margin-bottom: 0.85rem;
+        color: $sky;
+        font-size: 1.6rem;
+    }
+
+    .contact-label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-family: $headings-font-family;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: fade-out($white, 0.5);
+    }
+
+    .contact-value {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.6;
+        word-break: break-word;
+    }
+
+    &:hover {
+        border-color: fade-out($sky, 0.3);
+        background: fade-out($white, 0.93);
+        color: $white;
+        transform: translateY(-2px);
+    }
+}
+
+.contact-card-static {
+    &:hover {
+        transform: none;
+    }
+}

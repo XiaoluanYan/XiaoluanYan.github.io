@@ -1,0 +1,15 @@
+//
+// Footer section styling
+//
+
+.footer {
+    text-align: center;
+    font-size: 0.9rem;
+    font-family: $headings-font-family;
+
+    .footer-note {
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        color: $gray-600;
+    }
+}

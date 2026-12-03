@@ -1,0 +1,15 @@
+//-
+    Bilingual helpers
+
+    Every visible string goes through +t(en, zh). Language switching is pure CSS:
+    html.lang-zh hides .lang-en and reveals .lang-zh. See src/js/scripts.js.
+
+mixin t(en, zh)
+    span.lang-en= en
+    span.lang-zh= zh
+
+//- Inline icon stack used by the research cards
+mixin iconStack(icon)
+    span.fa-stack.fa-4x
+        i.fas.fa-circle.fa-stack-2x.text-primary
+        i.fas(class=[icon, 'fa-stack-1x', 'fa-inverse'])

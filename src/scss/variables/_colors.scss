@@ -1,0 +1,20 @@
+//
+// Colors
+//
+
+// Ocean palette
+
+$navy: #0a1e2e;
+$ocean: #145f8c;
+$sky: #6cc3e8;
+
+// Override Bootstrap state colors variables
+//
+// A deep sea blue replaces the template yellow. Buttons pick up white text
+// automatically through Bootstrap's contrast function.
+
+$primary: $ocean;
+
+// Override Bootstrap contrast ratio
+
+$min-contrast-ratio: 1.5;

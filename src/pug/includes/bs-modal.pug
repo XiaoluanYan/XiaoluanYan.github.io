@@ -1,0 +1,33 @@
+//
+// B.S. — Beside Science modal
+//
+// The non-paper half of the page: Bilibili channel now, more to be added.
+
+#bsModal.modal.fade(tabindex='-1', aria-labelledby='bsModalLabel', aria-hidden='true')
+    .modal-dialog.modal-dialog-centered.modal-lg
+        .modal-content.bs-modal
+            .modal-header
+                h2#bsModalLabel.modal-title
+                    +t('B.S. · Beside Science', 'B.S. · 科研之外')
+                button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close')
+            .modal-body
+                p.bs-lede
+                    +t('The half of life that does not fit into a paper.', '论文之外的那半个生活。')
+
+                a.bs-link(href='https://space.bilibili.com/13673570', target='_blank', rel='noopener')
+                    span.bs-link-icon
+                        i.fab.fa-bilibili
+                    span.bs-link-body
+                        span.bs-link-label
+                            +t('Bilibili', '哔哩哔哩')
+                        span.bs-link-value space.bilibili.com/13673570
+                    i.fas.fa-arrow-up-right-from-square.bs-link-arrow
+
+                .bs-more
+                    h3
+                        +t('Still to come', '后续补充')
+                    p.text-muted
+                        +t('Notes, videos, side projects — this block will grow.', '笔记、视频、业余项目——这块内容之后会继续补。')
+            .modal-footer
+                button.btn.btn-primary.text-uppercase(type='button', data-bs-dismiss='modal')
+                    +t('Close', '关闭')

@@ -1,0 +1,92 @@
+//
+// Masthead section styling
+//
+
+header.masthead {
+    position: relative;
+    padding-top: 8rem;
+    padding-bottom: 7rem;
+    text-align: center;
+    color: $white;
+    background-color: $navy;
+    background-image: url("../assets/img/header-bg.svg");
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+
+    .masthead-subheading {
+        font-size: 0.8rem;
+        font-style: normal;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        color: fade-out($white, 0.35);
+        font-family: $headings-font-family;
+        font-weight: 600;
+    }
+
+    .masthead-heading {
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+        font-family: $headings-font-family;
+        letter-spacing: -0.01em;
+    }
+
+    .masthead-lead {
+        max-width: 42rem;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: fade-out($white, 0.25);
+        margin-bottom: 2.5rem;
+    }
+
+    .masthead-actions {
+        .btn {
+            margin: 0.4rem 0.4rem 0;
+        }
+    }
+
+    .masthead-scroll {
+        display: inline-block;
+        margin-top: 3.5rem;
+        color: fade-out($white, 0.5);
+        font-size: 1.1rem;
+        transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+
+        &:hover {
+            color: $sky;
+            transform: translateY(3px);
+        }
+    }
+}
+
+@include media-breakpoint-up(md) {
+    header.masthead {
+        padding-top: 11rem;
+        padding-bottom: 10rem;
+
+        .masthead-subheading {
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .masthead-heading {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.75rem;
+        }
+
+        .masthead-lead {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .masthead-scroll {
+            margin-top: 4.5rem;
+        }
+    }
+}

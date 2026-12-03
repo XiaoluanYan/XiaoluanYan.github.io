@@ -19,7 +19,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const PUG = [
     'src/pug/index.pug',
-    'src/pug/includes/bs-modal.pug'
+    'src/pug/includes/bs-modal.pug',
+    'src/pug/includes/sayings-modal.pug'
 ];
 
 // Section labels keyed by the line marker that starts them.
@@ -37,7 +38,8 @@ const MARKERS = [
 ];
 
 const MODAL_LABELS = {
-    'bs-modal.pug': '11 · 弹窗 B.S. Beside Science'
+    'bs-modal.pug': '11 · 弹窗 B.S. Beside Science',
+    'sayings-modal.pug': '12 · 弹窗 Sayings to Live By'
 };
 
 // Strings that are not bilingual (shared by both languages), with a note.

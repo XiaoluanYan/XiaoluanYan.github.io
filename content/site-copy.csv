@@ -56,7 +56,7 @@
 055,05 · 论文 Publications,Deep Sea Research Part II: Topical Studies in Oceanography,,,论文 2 期刊（index.pug:245）
 056,05 · 论文 Publications,", 229, 105686.",,,论文 2 卷期页（index.pug:246）
 057,05 · 论文 Publications,doi:10.1016/j.dsr2.2026.105686,,,论文 2 DOI 显示文字（index.pug:248）
-058,05 · 论文 Publications,"Yan, X., Zhang, L., Hui, Y., & Wang, F.",,,论文 3 作者（index.pug:255）
+058,05 · 论文 Publications,"Yan, X., Zhang, L., Hui, Y., & Wang, F.",,,论文 3 作者（index.pug:247）自己的名字用 <strong> 加粗
 059,05 · 论文 Publications,Journal of Geophysical Research: Oceans,,,论文 3 期刊（index.pug:257）
 060,05 · 论文 Publications,", 130, e2024JC021960.",,,论文 3 卷期页（index.pug:258）
 061,05 · 论文 Publications,doi:10.1029/2024JC021960,,,论文 3 DOI 显示文字（index.pug:262）
@@ -104,6 +104,11 @@
 103,11 · 弹窗 B.S. Beside Science,B.S. · Beside Science,B.S. · 科研之外,includes/bs-modal.pug:11,
 104,11 · 弹窗 B.S. Beside Science,The half of life that does not fit into a paper.,论文之外的那半个生活。,includes/bs-modal.pug:15,
 105,11 · 弹窗 B.S. Beside Science,Bilibili,哔哩哔哩,includes/bs-modal.pug:22,
-106,11 · 弹窗 B.S. Beside Science,Still to come,后续补充,includes/bs-modal.pug:28,
-107,11 · 弹窗 B.S. Beside Science,"Notes, videos, side projects — this block will grow.",笔记、视频、业余项目——这块内容之后会继续补。,includes/bs-modal.pug:30,
-108,11 · 弹窗 B.S. Beside Science,Close,关闭,includes/bs-modal.pug:33,
+106,11 · 弹窗 B.S. Beside Science,Sayings to Live By,生活的箴言,includes/bs-modal.pug:31,
+107,11 · 弹窗 B.S. Beside Science,A few lines worth keeping,几句值得记住的话,includes/bs-modal.pug:33,
+108,11 · 弹窗 B.S. Beside Science,Still to come,后续补充,includes/bs-modal.pug:38,
+109,11 · 弹窗 B.S. Beside Science,"Notes, videos, side projects — this block will grow.",笔记、视频、业余项目——这块内容之后会继续补。,includes/bs-modal.pug:40,
+110,11 · 弹窗 B.S. Beside Science,Close,关闭,includes/bs-modal.pug:43,
+111,12 · 弹窗 Sayings to Live By,Sayings to Live By,生活的箴言,includes/sayings-modal.pug:13,
+112,12 · 弹窗 Sayings to Live By,Loading…,载入中…,includes/sayings-modal.pug:18,
+113,12 · 弹窗 Sayings to Live By,Close,关闭,includes/sayings-modal.pug:21,

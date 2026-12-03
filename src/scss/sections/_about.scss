@@ -230,3 +230,86 @@ section#about {
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// Sayings to Live By — rendered from content/sayings-to-live-by.md
+// ---------------------------------------------------------------------------
+
+.bs-link-quiet {
+    margin-top: 1rem;
+    cursor: pointer;
+}
+
+.sayings-modal {
+    .sayings-body {
+        font-family: $font-family-base;
+
+        h2,
+        h3 {
+            margin: 0 0 0.75rem;
+            font-family: $headings-font-family;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: $gray-600;
+        }
+
+        > p:first-child {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: $gray-600;
+        }
+
+        hr {
+            margin: 1.5rem 0;
+            border-top: 1px solid fade-out($black, 0.9);
+            opacity: 1;
+        }
+
+        blockquote {
+            margin: 0 0 1.75rem;
+            padding: 0 0 0 1.25rem;
+            border-left: 2px solid fade-out($primary, 0.55);
+
+            p {
+                margin-bottom: 0.35rem;
+                font-size: 1.05rem;
+                line-height: 1.65;
+                color: $gray-900;
+            }
+
+            cite {
+                display: block;
+                font-family: $headings-font-family;
+                font-size: 0.72rem;
+                font-style: normal;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: $gray-600;
+
+                &::before {
+                    content: "— ";
+                }
+            }
+        }
+
+        ul {
+            padding-left: 1.1rem;
+            margin-bottom: 1.5rem;
+
+            li {
+                margin-bottom: 0.35rem;
+            }
+        }
+
+        em {
+            color: $gray-600;
+        }
+    }
+
+    .sayings-loading {
+        margin-bottom: 0;
+        font-style: italic;
+    }
+}

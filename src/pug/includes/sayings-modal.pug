@@ -1,0 +1,21 @@
+//
+// Sayings to Live By — second entry of the B.S. section
+//
+// The body is filled at runtime from content/sayings-to-live-by.md, so the
+// text stays editable in one plain markdown file. See loadSayings() in
+// src/js/scripts.js for the (deliberately small) markdown renderer.
+
+#sayingsModal.modal.fade(tabindex='-1', aria-labelledby='sayingsModalLabel', aria-hidden='true')
+    .modal-dialog.modal-dialog-centered.modal-dialog-scrollable.modal-lg
+        .modal-content.bs-modal.sayings-modal
+            .modal-header
+                h2#sayingsModalLabel.modal-title
+                    +t('Sayings to Live By', '生活的箴言')
+                button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close')
+            .modal-body
+                #sayingsBody.sayings-body
+                    p.sayings-loading.text-muted
+                        +t('Loading…', '载入中…')
+            .modal-footer
+                button.btn.btn-primary.text-uppercase(type='button', data-bs-dismiss='modal')
+                    +t('Close', '关闭')

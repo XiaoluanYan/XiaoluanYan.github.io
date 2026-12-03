@@ -97,6 +97,26 @@ About 里的 **B.S. · Beside Science** 按钮会打开一个弹窗（`src/pug/i
 - 加论文：复制一个 `article.pub-item` 整块，改年份、标题、作者、期刊、DOI；自己的名字用 `<strong>` 加粗，第一作者加 `span.pub-badge`。
 - 论文条目不写简介，只留年份 / 标题 / 作者 / 期刊 / DOI，保持列表紧凑。
 
+## B.S. 里的 Sayings to Live By
+
+箴言内容单独放在 `content/sayings-to-live-by.md`，构建时会被复制到 `dist/assets/`，
+弹窗打开时用 `fetch` 读取并渲染（见 `src/js/scripts.js` 里的 `renderMarkdown`）。
+改文字只需要编辑那个 md，不用碰 pug。
+
+支持的 Markdown 子集（故意保持很小）：
+
+- `#` / `##` 标题（文件第一个 H1 会被跳过，因为弹窗标题已经有了）
+- `> 引文` + 紧跟一行 `> — 出处`，会渲染成引言块，出处自动转成小号大写
+- `-` 无序列表、`---` 分隔线
+- 行内 `**粗体**`、`*斜体*`、`` `代码` ``、`[文字](链接)`
+
+写法示例：
+
+```markdown
+> Anything worth doing is worth doing right.
+> — Billy Kessler
+```
+
 ## 文案导出（只改字、不碰代码）
 
 ```bash

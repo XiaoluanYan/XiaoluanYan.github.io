@@ -86,3 +86,164 @@ window.addEventListener('DOMContentLoaded', (event) => {
         });
     });
 });
+
+// ---------------------------------------------------------------------------
+// B.S. → Sayings to Live By
+//
+// The modal body is rendered from content/sayings-to-live-by.md at runtime, so
+// the text stays in one plain markdown file. Only the small subset used by that
+// file is supported: headings, blockquotes with an attribution line, lists,
+// horizontal rules, bold / italic / code / links.
+// ---------------------------------------------------------------------------
+
+const SAYINGS_URL = 'assets/sayings-to-live-by.md';
+let sayingsHtml = null;
+
+const escapeHtml = (s) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const renderInline = (s) =>
+    escapeHtml(s)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+const renderMarkdown = (md) => {
+    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+    let skippedTitle = false;
+
+    while (i < lines.length) {
+        const line = lines[i];
+
+        if (!line.trim()) {
+            i += 1;
+            continue;
+        }
+
+        if (/^-{3,}\s*$/.test(line)) {
+            out.push('<hr>');
+            i += 1;
+            continue;
+        }
+
+        const heading = /^(#{1,4})\s+(.*)$/.exec(line);
+        if (heading) {
+            // The modal already shows the title, so drop the document's own H1
+            if (heading[1].length === 1 && !skippedTitle) {
+                skippedTitle = true;
+                i += 1;
+                continue;
+            }
+            skippedTitle = true;
+            out.push(`<h${heading[1].length}>${renderInline(heading[2])}</h${heading[1].length}>`);
+            i += 1;
+            continue;
+        }
+
+        if (/^>\s?/.test(line)) {
+            const buf = [];
+            while (i < lines.length && /^>\s?/.test(lines[i])) {
+                buf.push(lines[i].replace(/^>\s?/, ''));
+                i += 1;
+            }
+            while (buf.length && !buf[buf.length - 1].trim()) buf.pop();
+
+            let citation = '';
+            const last = buf[buf.length - 1] || '';
+            if (/^[—–-]\s*/.test(last)) {
+                citation = last.replace(/^[—–-]\s*/, '');
+                buf.pop();
+            }
+            while (buf.length && !buf[buf.length - 1].trim()) buf.pop();
+
+            out.push(
+                '<blockquote><p>' +
+                    renderInline(buf.join(' ').trim()) +
+                    '</p>' +
+                    (citation ? '<cite>' + renderInline(citation) + '</cite>' : '') +
+                    '</blockquote>'
+            );
+            continue;
+        }
+
+        if (/^[-*]\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^[-*]\s+/.test(lines[i])) {
+                items.push(lines[i].replace(/^[-*]\s+/, ''));
+                i += 1;
+            }
+            out.push('<ul>' + items.map((t) => '<li>' + renderInline(t) + '</li>').join('') + '</ul>');
+            continue;
+        }
+
+        const para = [];
+        while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(>|#{1,4}\s|[-*]\s|-{3,}\s*$)/.test(lines[i])
+        ) {
+            para.push(lines[i]);
+            i += 1;
+        }
+        out.push('<p>' + renderInline(para.join(' ')) + '</p>');
+    }
+
+    return out.join('\n');
+};
+
+const sayingsBody = document.getElementById('sayingsBody');
+const sayingsTrigger = document.getElementById('sayingsTrigger');
+const sayingsModalEl = document.getElementById('sayingsModal');
+
+const fillSayings = () => {
+    if (!sayingsBody) return;
+
+    if (sayingsHtml) {
+        sayingsBody.innerHTML = sayingsHtml;
+        return;
+    }
+
+    fetch(SAYINGS_URL)
+        .then((response) => {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.text();
+        })
+        .then((md) => {
+            sayingsHtml = renderMarkdown(md);
+            sayingsBody.innerHTML = sayingsHtml;
+        })
+        .catch(() => {
+            const zh = document.documentElement.classList.contains('lang-zh');
+            sayingsBody.innerHTML =
+                '<p class="text-muted">' +
+                (zh ? '内容暂时无法载入。' : 'The text could not be loaded.') +
+                '</p>';
+        });
+};
+
+// The B.S. modal is open when this fires, so close it first and only then show
+// the sayings window — two stacked modals look broken with this theme.
+if (sayingsTrigger && sayingsModalEl) {
+    sayingsTrigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (typeof bootstrap === 'undefined') return;
+
+        fillSayings();
+
+        const showSayings = () =>
+            bootstrap.Modal.getOrCreateInstance(sayingsModalEl).show();
+
+        const bsEl = document.getElementById('bsModal');
+        const bsInstance = bsEl ? bootstrap.Modal.getInstance(bsEl) : null;
+
+        if (bsInstance) {
+            bsEl.addEventListener('hidden.bs.modal', showSayings, { once: true });
+            bsInstance.hide();
+        } else {
+            showSayings();
+        }
+    });
+}

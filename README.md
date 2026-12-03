@@ -18,12 +18,11 @@ npm start        # 编译 + 本地预览（browser-sync，自动刷新）
 仓库里已带好 `.github/workflows/deploy.yml`：每次 push 到 `main`，GitHub 会自动 `npm ci && npm run build`
 并把 `dist/` 发布到 Pages，不需要把编译产物提交进仓库（`dist/` 已加入 `.gitignore`）。
 
-- 仓库：<https://github.com/yanjustin9898-cpu/XiaoluanYan.github.io>
-- 站点：<https://yanjustin9898-cpu.github.io/XiaoluanYan.github.io/>
+- 仓库：<https://github.com/XiaoluanYan/XiaoluanYan.github.io>
+- 站点：<https://xiaolulanyan.github.io/>
 
-> 因为仓库名和用户名不一致，GitHub 会把它当成「项目站点」，网址里带上了仓库名。
-> 想要 `https://yanjustin9898-cpu.github.io/` 这种短网址，需要把仓库改名为 `yanjustin9898-cpu.github.io`
-> （Settings → Repository name），然后 `git remote set-url origin ...` 换成新地址再 push 一次。
+仓库名和用户名一致（都是 `XiaoluanYan`），所以这是「用户站点」，根路径直接就是这个站，
+网址里不带仓库名。
 
 **首次发布：**
 

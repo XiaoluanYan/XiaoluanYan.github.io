@@ -9,8 +9,8 @@
     .modal-dialog.modal-dialog-centered.modal-dialog-scrollable.modal-lg
         .modal-content.bs-modal.sayings-modal
             .modal-header
-                h2#sayingsModalLabel.modal-title
-                    +t('Sayings to Live By', '生活的箴言')
+                //- 不翻译：内容是多语原文，标题在两种语言下都保持英文
+                h2#sayingsModalLabel.modal-title Sayings to Live By
                 button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close')
             .modal-body
                 #sayingsBody.sayings-body

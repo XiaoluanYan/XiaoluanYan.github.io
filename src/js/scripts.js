@@ -149,20 +149,43 @@ const renderMarkdown = (md) => {
                 buf.push(lines[i].replace(/^>\s?/, ''));
                 i += 1;
             }
-            while (buf.length && !buf[buf.length - 1].trim()) buf.pop();
 
+            // Blank `>` lines split the quote into paragraphs, so the same line
+            // can be shown in several languages inside a single block.
+            const groups = [];
+            let current = [];
+            buf.forEach((raw) => {
+                if (!raw.trim()) {
+                    if (current.length) {
+                        groups.push(current);
+                        current = [];
+                    }
+                } else {
+                    current.push(raw);
+                }
+            });
+            if (current.length) groups.push(current);
+
+            // A trailing dash line — its own paragraph or the last line of one —
+            // becomes the citation
             let citation = '';
-            const last = buf[buf.length - 1] || '';
-            if (/^[—–-]\s*/.test(last)) {
-                citation = last.replace(/^[—–-]\s*/, '');
-                buf.pop();
+            const lastGroup = groups[groups.length - 1];
+            if (lastGroup && lastGroup.length) {
+                const lastLine = lastGroup[lastGroup.length - 1];
+                if (/^[—–-]\s*/.test(lastLine)) {
+                    citation = lastLine.replace(/^[—–-]\s*/, '');
+                    lastGroup.pop();
+                    if (!lastGroup.length) groups.pop();
+                }
             }
-            while (buf.length && !buf[buf.length - 1].trim()) buf.pop();
+
+            const body = groups
+                .map((group) => '<p>' + renderInline(group.join(' ').trim()) + '</p>')
+                .join('');
 
             out.push(
-                '<blockquote><p>' +
-                    renderInline(buf.join(' ').trim()) +
-                    '</p>' +
+                '<blockquote>' +
+                    body +
                     (citation ? '<cite>' + renderInline(citation) + '</cite>' : '') +
                     '</blockquote>'
             );

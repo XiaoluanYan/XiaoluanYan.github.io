@@ -279,6 +279,16 @@ section#about {
                 color: $gray-900;
             }
 
+            // Several paragraphs in one quote = the same line in different
+            // languages; give them a little air but keep them one block
+            p + p {
+                margin-top: 0.7rem;
+            }
+
+            p:last-of-type {
+                margin-bottom: 0.45rem;
+            }
+
             cite {
                 display: block;
                 font-family: $headings-font-family;

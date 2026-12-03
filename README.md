@@ -19,7 +19,7 @@ npm start        # 编译 + 本地预览（browser-sync，自动刷新）
 并把 `dist/` 发布到 Pages，不需要把编译产物提交进仓库（`dist/` 已加入 `.gitignore`）。
 
 - 仓库：<https://github.com/XiaoluanYan/XiaoluanYan.github.io>
-- 站点：<https://xiaolulanyan.github.io/>
+- 站点：<https://xiaoluanyan.github.io/>
 
 仓库名和用户名一致（都是 `XiaoluanYan`），所以这是「用户站点」，根路径直接就是这个站，
 网址里不带仓库名。

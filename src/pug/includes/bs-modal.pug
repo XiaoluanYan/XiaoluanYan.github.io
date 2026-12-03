@@ -20,7 +20,9 @@
                     span.bs-link-body
                         span.bs-link-label
                             +t('Bilibili', '哔哩哔哩')
-                        span.bs-link-value space.bilibili.com/13673570
+                        //- 显示成频道名而不是裸链接；href 仍指向频道地址
+                        span.bs-link-value
+                            +t('My Bilibili channel', '我的哔哩哔哩频道')
                     i.fas.fa-arrow-up-right-from-square.bs-link-arrow
 
                 a.bs-link.bs-link-quiet#sayingsTrigger(href='#sayingsModal', data-sayings-open)
@@ -29,7 +31,6 @@
                     span.bs-link-body
                         //- 不翻译：箴言本身是多语原文，标题保持一致
                         span.bs-link-label Sayings to Live By
-                        span.bs-link-value A few lines worth keeping
                     i.fas.fa-arrow-right.bs-link-arrow
 
                 .bs-more

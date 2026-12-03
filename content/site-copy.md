@@ -6,7 +6,7 @@
 > 每条都标了源码位置，想自己动手也可以照着 `index.pug` 的行号改。
 > 「固定文本」是两种语言共用的内容（作者、期刊、DOI、年份），改一处两种语言都变。
 
-共 110 条：79 条双语 + 31 条固定文本。
+共 111 条：80 条双语 + 31 条固定文本。
 
 ---
 
@@ -622,33 +622,39 @@
 
 **106**
 
-- EN：Still to come
-- 中：后续补充
-- 位置：`includes/bs-modal.pug:37`
+- EN：My Bilibili channel
+- 中：我的哔哩哔哩频道
+- 位置：`includes/bs-modal.pug:25`
 
 **107**
 
-- EN：Notes, videos, side projects — this block will grow.
-- 中：笔记、视频、业余项目——这块内容之后会继续补。
-- 位置：`includes/bs-modal.pug:39`
+- EN：Still to come
+- 中：后续补充
+- 位置：`includes/bs-modal.pug:38`
 
 **108**
 
+- EN：Notes, videos, side projects — this block will grow.
+- 中：笔记、视频、业余项目——这块内容之后会继续补。
+- 位置：`includes/bs-modal.pug:40`
+
+**109**
+
 - EN：Close
 - 中：关闭
-- 位置：`includes/bs-modal.pug:42`
+- 位置：`includes/bs-modal.pug:43`
 
 ---
 
 ## 12 · 弹窗 Sayings to Live By
 
-**109**
+**110**
 
 - EN：Loading…
 - 中：载入中…
 - 位置：`includes/sayings-modal.pug:18`
 
-**110**
+**111**
 
 - EN：Close
 - 中：关闭

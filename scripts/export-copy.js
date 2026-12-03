@@ -56,7 +56,7 @@ const FIXED = [
     ['05 · 论文 Publications', 'Deep Sea Research Part II: Topical Studies in Oceanography', '论文 2 期刊（index.pug:245）'],
     ['05 · 论文 Publications', ', 229, 105686.', '论文 2 卷期页（index.pug:246）'],
     ['05 · 论文 Publications', 'doi:10.1016/j.dsr2.2026.105686', '论文 2 DOI 显示文字（index.pug:248）'],
-    ['05 · 论文 Publications', 'Yan, X., Zhang, L., Hui, Y., & Wang, F.', '论文 3 作者（index.pug:255）'],
+    ['05 · 论文 Publications', 'Yan, X., Zhang, L., Hui, Y., & Wang, F.', '论文 3 作者（index.pug:247）自己的名字用 <strong> 加粗'],
     ['05 · 论文 Publications', 'Journal of Geophysical Research: Oceans', '论文 3 期刊（index.pug:257）'],
     ['05 · 论文 Publications', ', 130, e2024JC021960.', '论文 3 卷期页（index.pug:258）'],
     ['05 · 论文 Publications', 'doi:10.1029/2024JC021960', '论文 3 DOI 显示文字（index.pug:262）'],
